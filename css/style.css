@@ -1,0 +1,115 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background: #000;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 100vw;
+  height: 100vh;
+  overflow: hidden;
+  font-family: 'Courier New', Courier, monospace;
+}
+
+canvas#gameCanvas {
+  display: block;
+  cursor: none;
+  image-rendering: pixelated;
+  /* Tamaño controlado por JS en main.js — mantiene 16:9 exacto */
+}
+
+.overlay {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 24px;
+  background: rgba(0, 0, 0, 0.85);
+  color: #c00;
+  z-index: 10;
+}
+
+.overlay.hidden {
+  display: none;
+}
+
+.overlay h1 {
+  font-size: 64px;
+  letter-spacing: 8px;
+  text-transform: uppercase;
+  text-shadow: 0 0 20px #f00;
+}
+
+.boom-logo {
+  font-family: Impact, 'Arial Black', 'Haettenschweiler', sans-serif;
+  font-size: 160px;
+  font-style: italic;
+  font-weight: 900;
+  letter-spacing: 8px;
+  text-transform: uppercase;
+  line-height: 1;
+  transform: skewX(-5deg);
+  background: linear-gradient(
+    180deg,
+    #ffaa33 0%,
+    #ff4400 28%,
+    #cc0000 58%,
+    #6e0000 100%
+  );
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  filter:
+    drop-shadow(0 0 10px rgba(255, 80, 0, 0.9))
+    drop-shadow(0 0 32px rgba(200, 0, 0, 0.7))
+    drop-shadow(4px 5px 0px rgba(0, 0, 0, 0.95));
+}
+
+.overlay p {
+  font-size: 18px;
+  color: #aaa;
+  letter-spacing: 2px;
+}
+
+.overlay h1.dead {
+  color: #f00;
+  animation: pulse 1s infinite alternate;
+}
+
+.overlay h1.win {
+  color: #ff0;
+  text-shadow: 0 0 20px #ff0;
+}
+
+.overlay h1.pause {
+  color: #fff;
+  text-shadow: 0 0 20px #aaa;
+}
+
+@keyframes pulse {
+  from { opacity: 1; }
+  to   { opacity: 0.4; }
+}
+
+button {
+  padding: 14px 40px;
+  background: #900;
+  color: #fff;
+  border: 2px solid #f00;
+  font-family: inherit;
+  font-size: 20px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: background 0.15s;
+}
+
+button:hover {
+  background: #c00;
+}

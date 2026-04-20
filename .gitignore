@@ -1,0 +1,14 @@
+# Logs
+*.log
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Editor files
+.vscode/
+*.suo
+*.user
+
+# XAMPP / server
+*.bak
